@@ -1,16 +1,18 @@
 from stockage import *
 
 class Matiere:
-    def __init__(self, titre, coeff, notes={}):
+    def __init__(self, titre, coeff, notes=None, average=0):
         self.titre = titre
         self.coeff = coeff
-        self.notes = notes
+        self.notes = {} if not notes else notes
+        self.average = average
     
     def to_dict(self):
         return {
             'titre': self.titre,
             'coeff': self.coeff,
-            'notes': self.notes
+            'notes': self.notes,
+            'moyenne': self.average
         }
     
     @classmethod
@@ -19,13 +21,17 @@ class Matiere:
             data["titre"],
             data["coeff"],
             data["notes"],
+            data["moyenne"],
         )
     
+    def add_note(self, note, numero):
+        if not self.valide_note(note):
+            raise Exception("La note entée est invalide (doit être entre 0 et 20).")
+        if not numero in ["1", "2", "3"]:
+            raise Exception("Le numéro de la note entrée est invalide (doit etre compris entre 1, 2 et 3).")
+        note_key = f"note{numero}"
+        self.notes[note_key] = note
     
-
-class Note:
-    db = Storage
-    matieres = db.charge(db, Matiere)
     def valide_note(self, note):
         try:
             note = int(note)
@@ -36,29 +42,15 @@ class Note:
         except ValueError:
             return False
     
-    def add_note(self, note, matiere, numero):
-    # matiere est un dictionnaire
-        note_valide = self.valide_note(self, note)
-        if not note_valide:
-            raise Exception("La note entée est invalide.")
-        for object in self.matieres:
-            if object == matiere:
-                if object == '1':
-                    object.notes["note1"] = note
-                elif numero == '2':
-                    object.notes['note2'] = note
-                elif numero == '3':
-                    object.notes['note3'] = note
-                else:
-                    raise Exception("Le numero de la note entrée est invalide")
-        self.db.save(self.db, self.matieres)
+    def calcul_average(self):
+        average = sum(self.notes.values())/len(self.notes) if self.notes else 0
         
-    def modifier(self, note, matiere, numero):
-        try:
-            pass
-        except:
-            pass
+        return average
 
-
+a = Matiere('pc', 5)
+#a.add_note(15, "1")
+#a.add_note(16, '2')
+b = a.calcul_average()
+print(b)
 
 
