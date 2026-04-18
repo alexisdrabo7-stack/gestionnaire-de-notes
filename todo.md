@@ -1,0 +1,4 @@
+- améliorer structure des classes
+- simplifier gestion des notes
+- améliorer interface utilisateur
+- sécuriser les entrées utilisateur
