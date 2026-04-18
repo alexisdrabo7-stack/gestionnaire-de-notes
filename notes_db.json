@@ -1,0 +1,58 @@
+[
+    {
+        "titre": "maths",
+        "coeff": 5,
+        "notes": {},
+        "average": 0,
+        "weighted": 0
+    },
+    {
+        "titre": "pc",
+        "coeff": 5,
+        "notes": {},
+        "average": 0,
+        "weighted": 0
+    },
+    {
+        "titre": "svt",
+        "coeff": 4,
+        "notes": {},
+        "average": 0,
+        "weighted": 0
+    },
+    {
+        "titre": "fran\u00e7ais",
+        "coeff": 3,
+        "notes": {},
+        "average": 0,
+        "weighted": 0
+    },
+    {
+        "titre": "philosophie",
+        "coeff": 2,
+        "notes": {},
+        "average": 0,
+        "weighted": 0
+    },
+    {
+        "titre": "anglais",
+        "coeff": 2,
+        "notes": {},
+        "average": 0,
+        "weighted": 0
+    },
+    {
+        "titre": "h-g",
+        "coeff": 2,
+        "notes": {},
+        "average": 0,
+        "weighted": 0
+    },
+    {
+        "titre": "eps",
+        "coeff": 2,
+        "notes": {},
+        "average": 0,
+        "weighted": 0
+    }
+]

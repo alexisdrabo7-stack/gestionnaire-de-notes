@@ -1,18 +1,20 @@
 from stockage import *
 
 class Matiere:
-    def __init__(self, titre, coeff, notes=None, average=0):
+    def __init__(self, titre, coeff, notes=None, average=0, weighted=0):
         self.titre = titre
         self.coeff = coeff
         self.notes = {} if not notes else notes
         self.average = average
+        self.weighted = weighted
     
     def to_dict(self):
         return {
             'titre': self.titre,
             'coeff': self.coeff,
             'notes': self.notes,
-            'moyenne': self.average
+            'average': self.average,
+            'weighted': self.weighted
         }
     
     @classmethod
@@ -21,7 +23,8 @@ class Matiere:
             data["titre"],
             data["coeff"],
             data["notes"],
-            data["moyenne"],
+            data["average"],
+            data["weighted"],
         )
     
     def add_note(self, note, numero):
@@ -31,6 +34,17 @@ class Matiere:
             raise Exception("Le numéro de la note entrée est invalide (doit etre compris entre 1, 2 et 3).")
         note_key = f"note{numero}"
         self.notes[note_key] = note
+        return f"✅ La {note_key} a été ajoutée avec succès ✅"
+        
+    def modify_note(self, note_index, note):
+        note = int(note)
+        if not self.valide_note(note):
+            raise Exception("La note entée est invalide (doit être entre 0 et 20).")
+        note_key = f"note{note_index}"
+        if not note_key in self.notes.keys():
+            raise Exception("La note choisie n'existe pas.")
+        self.notes[note_key] = note
+        return f"✅ La {note_key} a été modifiée avec succès ✅"
     
     def valide_note(self, note):
         try:
@@ -43,14 +57,9 @@ class Matiere:
             return False
     
     def calcul_average(self):
-        average = sum(self.notes.values())/len(self.notes) if self.notes else 0
-        
+        if not self.notes:
+            return 0
+        average = sum(self.notes.values()) / len(self.notes)
+        self.average = average
         return average
-
-a = Matiere('pc', 5)
-#a.add_note(15, "1")
-#a.add_note(16, '2')
-b = a.calcul_average()
-print(b)
-
 
