@@ -27,7 +27,7 @@ def add_note(matiere, note, numero):
     try:
         if not matiere in all_matieres:
             raise Exception(f"La matière {matiere.titre} n'existe pas.")
-        note = int(note)
+        note = float(note)
         for matter in all_matieres:
             if matter == matiere: 
                 result = matiere.add_note(note, numero)
@@ -35,6 +35,13 @@ def add_note(matiere, note, numero):
                 return result
     except ValueError:
         raise Exception("la note entrée est invalide.")
+@verify_matter_exist
+def delete_note(matter, note) -> str:
+    if not note in matter.notes.keys():
+        raise Exception(f"la note {note} n'existe pas.")
+    del matter.notes[note]
+    Storage.save(Storage, all_matieres)
+    return f"la note {note} a ete supprime."
 
 @verify_matter_exist
 def modify_note(matter, note_number, note):
@@ -76,3 +83,13 @@ def calcul_weighted(matter):
     Storage.save(Storage, all_matieres)
     return weighted
     
+def general_average() -> float:
+    all_weighted = []
+    all_coeff = []
+    for matter in all_matieres:
+        calcul_average(matter)  
+        calcul_weighted(matter)
+        all_weighted.append(matter.weighted)
+        all_coeff.append(matter.coeff)
+    average = sum(all_weighted) / sum(all_coeff)
+    return average

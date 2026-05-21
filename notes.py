@@ -37,7 +37,7 @@ class Matiere:
         return f"✅ La {note_key} a été ajoutée avec succès ✅"
         
     def modify_note(self, note_index, note):
-        note = int(note)
+        note = float(note)
         if not self.valide_note(note):
             raise Exception("La note entée est invalide (doit être entre 0 et 20).")
         note_key = f"note{note_index}"
@@ -48,7 +48,7 @@ class Matiere:
     
     def valide_note(self, note):
         try:
-            note = int(note)
+            note = float(note)
             if 0 <= note <=20:
                 return True
             else:

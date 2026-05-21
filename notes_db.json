@@ -2,57 +2,82 @@
     {
         "titre": "maths",
         "coeff": 5,
-        "notes": {},
-        "average": 0,
-        "weighted": 0
+        "notes": {
+            "note1": 10.5,
+            "note2": 20.0
+        },
+        "average": 15.25,
+        "weighted": 76.25
     },
     {
         "titre": "pc",
         "coeff": 5,
-        "notes": {},
-        "average": 0,
-        "weighted": 0
+        "notes": {
+            "note1": 10,
+            "note2": 13.5
+        },
+        "average": 11.75,
+        "weighted": 58.75
     },
     {
         "titre": "svt",
         "coeff": 4,
-        "notes": {},
-        "average": 0,
-        "weighted": 0
+        "notes": {
+            "note1": 18.5,
+            "note2": 16.0
+        },
+        "average": 17.25,
+        "weighted": 69.0
     },
     {
         "titre": "fran\u00e7ais",
         "coeff": 3,
-        "notes": {},
-        "average": 0,
-        "weighted": 0
+        "notes": {
+            "note1": 14,
+            "note2": 16.5
+        },
+        "average": 15.25,
+        "weighted": 45.75
     },
     {
         "titre": "philosophie",
         "coeff": 2,
-        "notes": {},
-        "average": 0,
-        "weighted": 0
+        "notes": {
+            "note1": 17.0
+        },
+        "average": 17.0,
+        "weighted": 34.0
     },
     {
         "titre": "anglais",
         "coeff": 2,
-        "notes": {},
-        "average": 0,
-        "weighted": 0
+        "notes": {
+            "note1": 16.5,
+            "note2": 18.0,
+            "note3": 18.0
+        },
+        "average": 17.5,
+        "weighted": 35.0
     },
     {
         "titre": "h-g",
         "coeff": 2,
-        "notes": {},
-        "average": 0,
-        "weighted": 0
+        "notes": {
+            "note1": 14,
+            "note2": 17.0,
+            "note3": 14.0
+        },
+        "average": 15.0,
+        "weighted": 30.0
     },
     {
         "titre": "eps",
         "coeff": 2,
-        "notes": {},
-        "average": 0,
-        "weighted": 0
+        "notes": {
+            "note1": 20.0,
+            "note2": 20.0
+        },
+        "average": 20.0,
+        "weighted": 40.0
     }
 ]

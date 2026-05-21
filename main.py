@@ -14,6 +14,8 @@ def find_matter():
 def display_matter_infos():
     try:
         matter = find_matter()
+        if not matter:
+            return
         print(f"\n===Informations globales de {matter.titre.capitalize()}===")
         print(f"Titre: {matter.titre.upper()}")
         print(f"Coéfficient: {matter.coeff}")
@@ -42,7 +44,7 @@ def modify_matter_note():
     try:
         matter = find_matter()
         note_nbr = input("Entrez le numéro de la note à modifier: ")
-        note = int(input("Entrez la nouvelle note: "))
+        note = float(input("Entrez la nouvelle note: "))
         result = crud.modify_note(matter, note_nbr, note)
         print(result)
     except (ValueError, KeyError, IndexError):
@@ -54,7 +56,7 @@ def add_matter_note():
     try:
         matter = find_matter()
         note_nbr = input("Entrez le numéro de la note à ajouter: ")
-        note = int(input("Entrez la note: "))
+        note = float(input("Entrez la note: "))
         result = crud.add_note(matter, note, note_nbr)
         print(result)
     except Exception as e:
@@ -68,6 +70,16 @@ def delete_matter():
     except Exception as e:
         print(e)
         
+def delete_note() -> None:
+    try:
+        matter = find_matter()
+        for key, note in matter.notes.items():
+                print(f"{key}: {note}")
+        note = input("Entrez le nom de la note: ").lower().strip().replace(" ", "")
+        result=crud.delete_note(matter, note)
+        print(result)
+    except Exception as e:
+        print(e)
 def average():
     try:
         matter = find_matter()
@@ -83,8 +95,11 @@ def weighted():
         print(f"Le pondéré de {matter.titre.capitalize()} est: {result:.2f}")
     except Exception as e:
         print(e)
+        
+def global_average() -> None:
+  average = crud.general_average()
+  print(f"La moyenne generale est: {average:.2f}/20")
     
-
 while True:
     options = [
         "1- Ajouter une matière au gestionnaire",
@@ -95,7 +110,9 @@ while True:
         "6- Afficher les informations d'une matière",
         "7- Calculer la moyenne dans une matière",
         "8- Calculer le pondéré d'une matière",
-        "9- Quitter\n"
+        "9- Calculer la moyenne générale",
+        "10- Supprimer une note",
+        "11- Quitter\n"
     ]
     print("\n==== 🗒️  GESTIONNAIRE DE NOTES SCOLAIRE📝 ====\n")
     for option in options:
@@ -127,6 +144,12 @@ while True:
         weighted()
         time.sleep(3)
     elif choice == "9":
+        global_average()
+        time.sleep(3)
+    elif choice == "10":
+        delete_note()
+        time.sleep(3)
+    elif choice == "11":
         print("Sortie du gestionnaire!")
         break
     else:
